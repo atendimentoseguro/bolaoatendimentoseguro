@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bolão Atendimento Seguro 🎯 Brasil na Copa</title>
+    <style>
+        /* Estilização Neon Baseada na Imagem 1782229712846.png */
+        :root {
+            --bg-escuro: #121214;
+            --container-bg: rgba(26, 26, 29, 0.75);
+            --neon-verde: #39FF14;
+            --neon-amarelo: #FFEA00;
+            --neon-azul: #00E5FF;
+            --brancor-puro: #FFFFFF;
+            --texto-suave: #C4C4CC;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-escuro);
+            /* Gradiente sutil no fundo para lembrar o clima de balada/estúdio de neon */
+            background-image: radial-gradient(circle at 50% 10%, #1a3322 0%, #121214 70%);
+            color: var(--brancor-puro);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            background-color: var(--container-bg);
+            backdrop-filter: blur(10px);
+            width: 100%;
+            max-width: 480px;
+            padding: 30px 25px;
+            border-radius: 20px;
+            border: 1px solid rgba(57, 255, 20, 0.2);
+            box-shadow: 0 0 30px rgba(57, 255, 20, 0.05), inset 0 0 15px rgba(255, 255, 255, 0.02);
+            text-align: center;
+        }
+
+        /* Banner Principal com efeito neon */
+        .banner-img {
+            width: 100%;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            border: 2px solid var(--neon-azul);
+            box-shadow: 0 0 15px rgba(0, 229, 255, 0.3);
+        }
+
+        h2 {
+            font-size: 1.6rem;
+            font-weight: 800;
+            margin-bottom: 8px;
+            color: var(--brancor-puro);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            text-shadow: 0 0 8px rgba(255, 255, 255, 0.5);
+        }
+
+        .tag-copa {
+            display: inline-block;
+            background-color: #1b4d22;
+            color: var(--neon-amarelo);
+            font-weight: 700;
+            padding: 4px 12px;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 20px;
+            border: 1px solid var(--neon-amarelo);
+            box-shadow: 0 0 8px rgba(255, 234, 0, 0.2);
+        }
+
+        form {
+            text-align: left;
+        }
+
+        .input-group {
+            margin-bottom: 22px;
+        }
+
+        label {
+            display: block;
+            font-size: 0.8rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--neon-azul);
+            text-shadow: 0 0 4px rgba(0, 229, 255, 0.2);
+        }
+
+        input[type="text"] {
+            width: 100%;
+            padding: 14px 16px;
+            background-color: rgba(0, 0, 0, 0.4);
+            border: 1.5px solid rgba(0, 229, 255, 0.3);
+            border-radius: 8px;
+            font-size: 1rem;
+            color: var(--brancor-puro);
+            outline: none;
+            transition: all 0.3s ease;
+        }
+
+        input[type="text"]:focus {
+            border-color: var(--neon-azul);
+            box-shadow: 0 0 12px rgba(0, 229, 255, 0.4);
+            background-color: rgba(0, 0, 0, 0.6);
+        }
+
+        /* Container do Placar em Destaque */
+        .score-arena {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 25px;
+            background: rgba(0, 0, 0, 0.3);
+            padding: 20px 15px;
+            border-radius: 12px;
+            border: 1px solid rgba(255, 234, 0, 0.15);
+        }
+
+        .team-box {
+            flex: 1;
+            text-align: center;
+        }
+
+        .team-name {
+            font-weight: 800;
+            font-size: 1.1rem;
+            text-transform: uppercase;
+            margin-bottom: 8px;
+            letter-spacing: 0.5px;
+        }
+
+        .team-escocia { color: var(--texto-suave); }
+        .team-brasil { 
+            color: var(--neon-amarelo); 
+            text-shadow: 0 0 8px rgba(255, 234, 0, 0.4);
+        }
+
+        .team-box input[type="number"] {
+            width: 75px;
+            height: 55px;
+            font-size: 1.8rem;
+            font-weight: 800;
+            text-align: center;
+            background-color: rgba(0, 0, 0, 0.5);
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+            outline: none;
+            color: var(--brancor-puro);
+            transition: all 0.3s;
+        }
+
+        /* Foco dinâmico dependendo do time */
+        #placarEscocia:focus {
+            border-color: var(--brancor-puro);
+            box-shadow: 0 0 10px rgba(255, 255, 255, 0.2);
+        }
+
+        #placarBrasil:focus {
+            border-color: var(--neon-verde);
+            box-shadow: 0 0 12px rgba(57, 255, 20, 0.5);
+        }
+
+        .vs {
+            font-weight: 900;
+            font-size: 1.3rem;
+            color: var(--neon-verde);
+            text-shadow: 0 0 8px rgba(57, 255, 20, 0.5);
+            padding: 0 10px;
+            margin-top: 25px;
+        }
+
+        /* Botão Call to Action Poderoso */
+        .btn-submit {
+            width: 100%;
+            background-color: var(--neon-verde);
+            color: #051402;
+            border: none;
+            padding: 16px;
+            font-size: 1.05rem;
+            font-weight: 800;
+            border-radius: 8px;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            transition: all 0.2s ease;
+            box-shadow: 0 0 15px rgba(57, 255, 20, 0.3);
+        }
+
+        .btn-submit:hover {
+            background-color: #46ff24;
+            box-shadow: 0 0 25px rgba(57, 255, 20, 0.6);
+            transform: translateY(-2px);
+        }
+
+        .btn-submit:active {
+            transform: translateY(0);
+        }
+
+        /* Remove setas padrões do input number para visual mais limpo */
+        input::-webkit-outer-spin-button,
+        input::-webkit-inner-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
+        }
+        input[type=number] {
+            -moz-appearance: textfield;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <!-- Imagem de Base Oficial de Campanha -->
+        <img src="1782229712846.png" alt="Atendimento Seguro na CazéTV" class="banner-img">
+        
+        <h2>Bolão Premiado 🎯</h2>
+        <span class="tag-copa">Sua Torcida com a Atendimento Seguro</span>
+
+        <form onsubmit="return enviarFormulario()">
+            
+            <div class="input-group">
+                <label for="nomeUsuario">Nome do Torcedor</label>
+                <input type="text" id="nomeUsuario" placeholder="Digite seu nome completo" required autocomplete="off">
+            </div>
+
+            <div class="score-arena">
+                <div class="team-box">
+                    <div class="team-name team-escocia">Escócia</div>
+                    <input type="number" id="placarEscocia" min="0" placeholder="0" required>
+                </div>
+                
+                <span class="vs">X</span>
+                
+                <div class="team-box">
+                    <div class="team-name team-brasil">Brasil</div>
+                    <input type="number" id="placarBrasil" min="0" placeholder="0" required>
+                </div>
+            </div>
+
+            <button type="submit" class="btn-submit">Enviar Palpite na Torcida! 🚀</button>
+        </form>
+    </div>
+
+    <script>
+        function enviarFormulario() {
+            const nome = document.getElementById('nomeUsuario').value.trim();
+            const placar1 = document.getElementById('placarEscocia').value;
+            const placar2 = document.getElementById('placarBrasil').value;
+
+            // Mensagem otimizada mantendo a marca Atendimento Seguro
+            const msg = `Bolão Atendimento Seguro 🎯
+
+Nome: ${nome}
+Palpite: Escócia ${placar1} x ${placar2} Brasil`;
+
+            const numeroWhatsApp = "5511985050575";
+            const url = `https://wa.me/${numeroWhatsApp}?text=${encodeURIComponent(msg)}`;
+
+            window.open(url, '_blank');
+            return false;
+        }
+    </script>
+</body>
+</html>
